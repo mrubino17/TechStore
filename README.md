@@ -1,48 +1,58 @@
 # TechStore
 
-A technology e-commerce website prototype focused on product discovery, catalog structure and the shopping experience.
+**Gaming hardware & PC components — frontend e-commerce concept.**
 
-## Project Overview
+TechStore is a dark, gaming-oriented storefront concept focused on PC enthusiasts. It explores how a specialist hardware store can present components, technical specifications and product categories through a clear shopping experience.
 
-TechStore is a frontend concept for an online store selling computers, components and accessories. The project explores how a technology catalog can present detailed product information and help visitors compare products through clear navigation and filtering.
+The project is being developed as an independent frontend prototype before any potential WordPress and WooCommerce implementation.
 
-The prototype is being developed as an independent project before any potential WordPress and WooCommerce implementation.
+## Visual Direction
 
-## Goals
+- Dark graphite and deep navy interface.
+- Electric blue accents and restrained technical details.
+- Product-first layouts inspired by premium PC hardware.
+- Responsive design for desktop and mobile.
 
-- Build a clear, responsive e-commerce interface.
-- Organize products into meaningful categories.
-- Design product cards and detailed product pages.
-- Explore catalog filtering and sorting.
-- Create a consistent shopping experience across desktop and mobile.
-- Keep the structure suitable for a future WooCommerce implementation.
+## Current Features
 
-## Planned Features
+- Responsive homepage and mobile navigation.
+- Hardware category sections for GPUs, CPUs, RAM and peripherals.
+- Featured product grid generated from JavaScript catalog data.
+- Category filtering and price sorting.
+- Product cards with illustrative prices and technical specifications.
 
-- Homepage with featured categories and products.
-- Product catalog with category navigation.
-- Product cards with price and key specifications.
-- Product detail page.
-- Search, filtering and sorting interactions.
-- Responsive navigation and mobile layout.
+## Project Structure
+
+```
+TechStore/
+├── index.html
+├── css/
+│   └── styles.css
+├── js/
+│   ├── main.js
+│   └── products.js
+└── README.md
+```
 
 ## Technology
 
-Initial prototype:
-- HTML
-- CSS
-- JavaScript
+- Semantic HTML5
+- CSS3
+- Vanilla JavaScript
 
-Potential future implementation:
-- WordPress
-- WooCommerce
-- Custom product attributes and taxonomies
+## Future Development
+
+- Dedicated product catalog page.
+- Product detail pages.
+- Search and more advanced technical filters.
+- PC build / component compatibility exploration.
+- Potential WordPress + WooCommerce implementation using product attributes and taxonomies.
 
 ## Project Status
 
-**Planning and initial development.**
+**Initial frontend prototype implemented.**
 
-This repository contains a frontend prototype. It is not a live store and does not currently process orders or payments.
+This is a concept project. Product names, specifications and prices are illustrative and do not represent current commercial offers. The prototype is not a live store and does not process orders or payments.
 
 ## Part of MR Web Lab
 
