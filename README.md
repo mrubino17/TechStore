@@ -50,7 +50,7 @@ TechStore/
 
 ## Project Status
 
-**Initial frontend prototype implemented.**
+**Homepage and interactive hardware catalog implemented.**
 
 This is a concept project. Product names, specifications and prices are illustrative and do not represent current commercial offers. The prototype is not a live store and does not process orders or payments.
 
