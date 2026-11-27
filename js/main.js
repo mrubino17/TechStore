@@ -18,7 +18,7 @@
           <h3>${product.name}</h3>
           <p class="product-spec">${product.spec}</p>
           <div class="product-price">${money.format(product.price)}</div>
-          <a class="product-link" href="#componentes" aria-label="Ver detalles de ${product.name}">Ver detalles <span>↗</span></a>
+          <a class="product-link" href="pages/catalog.html" aria-label="Explorar catálogo de ${product.name}">Ver en catálogo <span>↗</span></a>
         </div>
       </article>`).join("");
     if (!products.length) grid.innerHTML = '<p class="empty-state">No hay productos en esta categoría.</p>';
