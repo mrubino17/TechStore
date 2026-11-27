@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explorá componentes y hardware para PC en TechStore.">
+  <meta name="theme-color" content="#0b0e14">
+  <title>Catálogo — TechStore</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script src="../js/products.js" defer></script>
+  <script src="../js/catalog.js" defer></script>
+</head>
+<body>
+  <div class="announcement">HARDWARE SELECCIONADO PARA TU PRÓXIMO BUILD <span>·</span> PERFORMANCE WITHOUT COMPROMISE</div>
+  <header class="site-header">
+    <a class="brand" href="../index.html" aria-label="TechStore inicio"><span class="brand-mark">T<span>.</span></span><span>TECH<span class="brand-light">STORE</span></span></a>
+    <nav class="main-nav" aria-label="Navegación principal"><a href="../index.html#categorias">Categorías</a><a href="../index.html#destacados">Destacados</a><a href="catalog.html" aria-current="page">Catálogo</a></nav>
+    <a class="header-action" href="../index.html">Volver al inicio <span>↗</span></a>
+    <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+  </header>
+  <main class="catalog-page section-wrap">
+    <div class="catalog-intro"><p class="eyebrow">THE HARDWARE INDEX</p><h1>Explorá el <span>hardware.</span></h1><p>Encontrá los componentes para construir un equipo a tu medida.</p></div>
+    <div class="catalog-layout">
+      <aside class="catalog-filters" aria-label="Filtros del catálogo">
+        <div class="filter-heading"><h2>Filtros</h2><button id="clear-filters" class="clear-filters" type="button">Limpiar</button></div>
+        <label class="filter-field">Buscar producto<input id="search-products" type="search" placeholder="Ej. Ryzen, RTX..."></label>
+        <label class="filter-field">Categoría<select id="filter-category"><option value="">Todas</option><option>GPU</option><option>CPU</option><option>RAM</option><option>Periféricos</option></select></label>
+        <label class="filter-field">Fabricante<select id="filter-brand"><option value="">Todos</option></select></label>
+        <label class="filter-field">Plataforma / conexión<select id="filter-socket"><option value="">Todas</option></select></label>
+        <label class="filter-field">Memoria<select id="filter-memory"><option value="">Cualquiera</option><option>8 GB</option><option>12 GB</option><option>16 GB</option><option>32 GB</option></select></label>
+        <div class="filter-field"><label for="filter-price">Precio máximo</label><div class="price-output" id="price-output">Sin límite</div><input id="filter-price" type="range" min="50000" max="1000000" step="10000" value="1000000"></div>
+      </aside>
+      <section class="catalog-results" aria-label="Resultados del catálogo">
+        <div class="catalog-toolbar"><p id="result-count" aria-live="polite">Cargando productos...</p><label class="sort-control">Ordenar <select id="catalog-sort"><option value="featured">Destacados</option><option value="price-asc">Menor precio</option><option value="price-desc">Mayor precio</option><option value="name">Nombre A–Z</option></select></label></div>
+        <div class="product-grid catalog-product-grid" id="catalog-grid" aria-live="polite"></div>
+        <p class="demo-note">Catálogo demostrativo. Productos, especificaciones y precios son ilustrativos; no constituyen ofertas comerciales.</p>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer"><a class="brand" href="../index.html"><span class="brand-mark">T<span>.</span></span><span>TECH<span class="brand-light">STORE</span></span></a><p>Hardware for the next generation.</p><span>© 2026 TechStore — Concept project by MR Web Lab.</span></footer>
+</body>
+</html>
