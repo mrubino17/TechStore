@@ -47,8 +47,8 @@
     if(cpu&&board&&cpu.socket!==board.socket)issues.push("El socket del procesador no coincide con la motherboard.");
     if(ram&&board&&ram.socket!==board.memory)issues.push("El tipo de memoria RAM no coincide con la motherboard.");
     if(board&&pcCase&&!pcCase.formFactors.includes(board.formFactor))issues.push("El gabinete no declara soporte para el formato de esta motherboard.");
-    if(gpu&&pcCase&&gpu.length[state.gpu]>pcCase.maxGpuLength)issues.push(`La GPU seleccionada mide ${gpu.length[state.gpu]} mm y supera el espacio orientativo del gabinete (${pcCase.maxGpuLength} mm).`);
-    if(gpu&&psu&&psu.connectors<gpu.connectors[state.gpu])issues.push("La cantidad orientativa de conectores PCIe de la fuente es insuficiente para esta GPU.");
+    if(gpu&&pcCase&&slots[3].length[state.gpu]>pcCase.maxGpuLength)issues.push(`La GPU seleccionada mide ${slots[3].length[state.gpu]} mm y supera el espacio orientativo del gabinete (${pcCase.maxGpuLength} mm).`);
+    if(gpu&&psu&&psu.connectors<slots[3].connectors[state.gpu])issues.push("La cantidad orientativa de conectores PCIe de la fuente es insuficiente para esta GPU.");
     const estimated=100+(slots[0].watts[state.cpu]||0)+(slots[3].watts[state.gpu]||0);
     if(psu&&psu.watts<estimated*1.25)issues.push(`La fuente podría quedar justa: consumo estimado ${estimated} W, antes del margen recomendado.`);
     return {issues,estimated};
