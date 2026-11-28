@@ -23,4 +23,23 @@
   menuButton.addEventListener("click",()=>{const open=nav.classList.toggle("open");menuButton.setAttribute("aria-expanded",String(open));menuButton.setAttribute("aria-label",open?"Cerrar menú":"Abrir menú");});
   nav.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{nav.classList.remove("open");menuButton.setAttribute("aria-expanded","false");}));
   renderProducts();
+
+  // Progressive reveal: elements animate only when they enter the viewport.
+  if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window){
+    document.documentElement.classList.add("js-motion");
+    const revealTargets=document.querySelectorAll(".category-card,.product-card,.store-benefit,.brand-strip,.build-banner");
+    revealTargets.forEach((element,index)=>{
+      element.classList.add("motion-reveal");
+      element.style.animationDelay=(Math.min(index%4,3)*90)+"ms";
+    });
+    const observer=new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    },{threshold:.12,rootMargin:"0px 0px -35px 0px"});
+    revealTargets.forEach(element=>observer.observe(element));
+  }
 })();
