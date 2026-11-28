@@ -16,20 +16,27 @@ The project is being developed as an independent frontend prototype before any p
 ## Current Features
 
 - Responsive homepage and mobile navigation.
-- Hardware category sections for GPUs, CPUs, RAM and peripherals.
-- Featured product grid generated from JavaScript catalog data.
-- Category filtering and price sorting.
-- Product cards with illustrative prices and technical specifications.
+- Hardware categories for GPUs, CPUs, RAM and peripherals.
+- JavaScript product catalog with category, brand, platform, memory and price filters.
+- Catalog sorting and product search.
+- Individual product detail pages with specifications and compatibility notes.
+- Related product recommendations.
+- Responsive layouts for desktop and mobile.
 
 ## Project Structure
 
 ```
 TechStore/
 ├── index.html
+├── pages/
+│   ├── catalog.html
+│   └── product.html
 ├── css/
 │   └── styles.css
 ├── js/
 │   ├── main.js
+│   ├── catalog.js
+│   ├── product-detail.js
 │   └── products.js
 └── README.md
 ```
@@ -42,17 +49,16 @@ TechStore/
 
 ## Future Development
 
-- Dedicated product catalog page.
-- Product detail pages.
-- Search and more advanced technical filters.
-- PC build / component compatibility exploration.
+- More complete component attribute data.
+- PC build configurator with compatibility checks.
+- Dedicated product imagery.
 - Potential WordPress + WooCommerce implementation using product attributes and taxonomies.
 
 ## Project Status
 
-**Homepage and interactive hardware catalog implemented.**
+**Homepage, interactive catalog and dynamic product detail pages implemented.**
 
-This is a concept project. Product names, specifications and prices are illustrative and do not represent current commercial offers. The prototype is not a live store and does not process orders or payments.
+This is a concept project. Product names, specifications and prices are illustrative and do not represent current commercial offers. Compatibility notes are general guidance, not a substitute for checking exact manufacturer documentation. The prototype is not a live store and does not process orders or payments.
 
 ## Part of MR Web Lab
 
