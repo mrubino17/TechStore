@@ -19,7 +19,7 @@
     $("price-output").textContent=maxPrice>=1000000?"Sin límite":money.format(maxPrice);
     grid.innerHTML=visible.map(p=>`
       <article class="product-card"><a class="catalog-card-link" href="product.html?id=${p.id}">
-        <div class="product-image"><span class="product-badge">${p.badge}</span><span class="product-art">${p.art}</span></div>
+        <div class="product-image ${p.image?"has-product-image":""}"><span class="product-badge">${p.badge}</span>${p.image?`<img class="product-photo" src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.remove()">`:`<span class="product-art">${p.art}</span>`}</div>
         <div class="product-info"><span class="product-category">${p.category.toUpperCase()} · ${p.brand.toUpperCase()}</span><h3>${p.name}</h3><p class="product-spec">${p.spec}<br>${p.socket?"Plataforma: "+p.socket:""}</p><div class="product-price">${money.format(p.price)}</div><span class="product-link">Ver producto <span>↗</span></span></div>
       </a></article>`).join("");
     if(!visible.length)grid.innerHTML='<div class="empty-catalog"><strong>No encontramos productos.</strong><p>Probá cambiar o limpiar los filtros.</p></div>';
