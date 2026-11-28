@@ -54,8 +54,12 @@ TechStore/
 
 - More complete component attribute data and verified compatibility sources.
 - Verified manufacturer specifications and compatibility data.
-- Dedicated product imagery.
+- Product photography integrated into homepage cards, catalog cards, product detail pages and related-product cards.
 - Potential WordPress + WooCommerce implementation using product attributes and taxonomies.
+
+## Product Image Sources
+
+Product photos are loaded from manufacturer-hosted image assets (MSI, AMD, Kingston, Corsair, HyperX and Logitech). They are remote references rather than files stored in this repository, so availability depends on each manufacturer CDN and its image-use terms. Product data and prices remain illustrative.
 
 ## Project Status
 
