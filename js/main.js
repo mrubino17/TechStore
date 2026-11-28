@@ -11,7 +11,7 @@
     if(sortSelect.value==="price-desc")products.sort((a,b)=>b.price-a.price);
     grid.innerHTML=products.map(product=>`
       <article class="product-card"><a class="home-card-link" href="pages/product.html?id=${product.id}">
-        <div class="product-image"><span class="product-badge">${product.badge}</span><span class="product-art">${product.art}</span></div>
+        <div class="product-image ${product.image?"has-product-image":""}"><span class="product-badge">${product.badge}</span>${product.image?`<img class="product-photo" src="${product.image}" alt="${product.name}" loading="lazy" onerror="this.remove()">`:`<span class="product-art">${product.art}</span>`}</div>
         <div class="product-info"><span class="product-category">${product.category.toUpperCase()}</span><h3>${product.name}</h3><p class="product-spec">${product.spec}</p><div class="product-price">${money.format(product.price)}</div><span class="product-link">Ver producto <span>↗</span></span></div>
       </a></article>`).join("");
     if(!products.length)grid.innerHTML='<p class="empty-state">No hay productos en esta categoría.</p>';
