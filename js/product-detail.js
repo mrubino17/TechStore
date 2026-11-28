@@ -16,8 +16,8 @@
   root.innerHTML=`
     <section class="detail-main">
       <div class="detail-gallery">
-        <div class="detail-image"><span class="product-badge">${escapeHtml(product.badge)}</span><span class="detail-art">${escapeHtml(product.art)}</span><span class="detail-image-caption">TECHSTORE / HARDWARE INDEX</span></div>
-        <div class="gallery-thumbs"><button class="gallery-thumb active" type="button" aria-label="Vista principal">${escapeHtml(product.art)}</button><button class="gallery-thumb" type="button" aria-label="Vista de especificaciones">SPECS</button><button class="gallery-thumb" type="button" aria-label="Vista de compatibilidad">BUILD</button></div>
+        <div class="detail-image ${product.image?"has-product-image":""}"><span class="product-badge">${escapeHtml(product.badge)}</span>${product.image?`<img class="detail-photo" src="${product.image}" alt="${escapeHtml(product.name)}" onerror="this.remove()">`:`<span class="detail-art">${escapeHtml(product.art)}</span>`}<span class="detail-image-caption">TECHSTORE / HARDWARE INDEX</span></div>
+        <div class="gallery-thumbs"><button class="gallery-thumb active" type="button" aria-label="Vista principal">VISTA</button><button class="gallery-thumb" type="button" aria-label="Vista de especificaciones">SPECS</button><button class="gallery-thumb" type="button" aria-label="Vista de compatibilidad">BUILD</button></div>
       </div>
       <div class="detail-copy">
         <p class="eyebrow">${escapeHtml(product.category.toUpperCase())} / ${escapeHtml(product.brand.toUpperCase())}</p>
@@ -37,11 +37,14 @@
   const fallback=products.filter(item=>item.id!==product.id&&!related.some(r=>r.id===item.id)).slice(0,4-related.length);
   const recommendations=[...related,...fallback].slice(0,4);
   document.querySelector("#related-products").innerHTML=recommendations.map(item=>`
-    <article class="product-card"><a href="product.html?id=${item.id}" class="related-card-link"><div class="product-image"><span class="product-badge">${escapeHtml(item.badge)}</span><span class="product-art">${escapeHtml(item.art)}</span></div><div class="product-info"><span class="product-category">${escapeHtml(item.category.toUpperCase())}</span><h3>${escapeHtml(item.name)}</h3><p class="product-spec">${escapeHtml(item.spec)}</p><div class="product-price">${money.format(item.price)}</div><span class="product-link">Ver producto <span>↗</span></span></div></a></article>`).join("");
+    <article class="product-card"><a href="product.html?id=${item.id}" class="related-card-link"><div class="product-image ${item.image?"has-product-image":""}"><span class="product-badge">${escapeHtml(item.badge)}</span>${item.image?`<img class="product-photo" src="${item.image}" alt="${escapeHtml(item.name)}" loading="lazy" onerror="this.remove()">`:`<span class="product-art">${escapeHtml(item.art)}</span>`}</div><div class="product-info"><span class="product-category">${escapeHtml(item.category.toUpperCase())}</span><h3>${escapeHtml(item.name)}</h3><p class="product-spec">${escapeHtml(item.spec)}</p><div class="product-price">${money.format(item.price)}</div><span class="product-link">Ver producto <span>↗</span></span></div></a></article>`).join("");
   document.querySelectorAll(".gallery-thumb").forEach(button=>button.addEventListener("click",()=>{
     document.querySelectorAll(".gallery-thumb").forEach(item=>item.classList.toggle("active",item===button));
-    const art=document.querySelector(".detail-art");
-    art.textContent=button.textContent==="SPECS"?"TECH SPECS":button.textContent==="BUILD"?"BUILD CHECK":product.art;
+    const panel=document.querySelector(".detail-image");
+    const photo=panel.querySelector(".detail-photo");
+    const view=button.textContent.trim();
+    panel.classList.toggle("photo-hidden",view!=="VISTA");
+    panel.querySelector(".detail-image-caption").textContent=view==="SPECS"?"TECHNICAL SPECIFICATIONS":view==="BUILD"?"COMPATIBILITY OVERVIEW":"TECHSTORE / HARDWARE INDEX";
   }));
   const menuButton=document.querySelector(".menu-toggle"),nav=document.querySelector(".main-nav");
   menuButton.addEventListener("click",()=>{const open=nav.classList.toggle("open");menuButton.setAttribute("aria-expanded",String(open));});
