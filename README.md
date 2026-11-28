@@ -31,13 +31,15 @@ TechStore/
 ├── index.html
 ├── pages/
 │   ├── catalog.html
-│   └── product.html
+│   ├── product.html
+│   └── pc-builder.html
 ├── css/
 │   └── styles.css
 ├── js/
 │   ├── main.js
 │   ├── catalog.js
 │   ├── product-detail.js
+│   ├── pc-builder.js
 │   └── products.js
 └── README.md
 ```
@@ -50,8 +52,8 @@ TechStore/
 
 ## Future Development
 
-- More complete component attribute data.
-- PC build configurator with compatibility checks.
+- More complete component attribute data and verified compatibility sources.
+- Verified manufacturer specifications and compatibility data.
 - Dedicated product imagery.
 - Potential WordPress + WooCommerce implementation using product attributes and taxonomies.
 
