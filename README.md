@@ -20,7 +20,7 @@ The project is being developed as an independent frontend prototype before any p
 - JavaScript product catalog with category, brand, platform, memory and price filters.
 - Catalog sorting and product search.
 - Individual product detail pages with specifications and compatibility notes.
-- PC Builder with component selection, estimated total and basic CPU / motherboard / RAM / PSU checks.
+- PC Builder with component selection, estimated total, and illustrative checks for CPU socket, RAM type, motherboard form factor, GPU clearance, PCIe power connectors and PSU capacity.
 - Related product recommendations.
 - Responsive layouts for desktop and mobile.
 
@@ -57,9 +57,9 @@ TechStore/
 
 ## Project Status
 
-**Homepage, interactive catalog, dynamic product detail pages and first PC Builder version implemented.**
+**Homepage, interactive catalog, dynamic product detail pages and PC Builder with extended compatibility checks implemented.**
 
-This is a concept project. Product names, specifications and prices are illustrative and do not represent current commercial offers. Compatibility notes and PC Builder checks are general guidance, not a substitute for checking exact manufacturer documentation. The prototype is not a live store and does not process orders or payments.
+This is a concept project. Product names, specifications and prices are illustrative and do not represent current commercial offers. Compatibility notes and PC Builder checks are general guidance. Builder-only dimensions, connector counts and power figures are illustrative sample data, not verified manufacturer specifications. The prototype is not a live store and does not process orders or payments.
 
 ## Part of MR Web Lab
 
