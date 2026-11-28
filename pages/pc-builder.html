@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Configurá tu PC gaming y revisá compatibilidades básicas con TechStore.">
+  <meta name="theme-color" content="#0b0e14">
+  <title>PC Builder — TechStore</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script src="../js/products.js" defer></script>
+  <script src="../js/pc-builder.js" defer></script>
+</head>
+<body>
+  <div class="announcement">HARDWARE SELECCIONADO PARA TU PRÓXIMO BUILD <span>·</span> PERFORMANCE WITHOUT COMPROMISE</div>
+  <header class="site-header">
+    <a class="brand" href="../index.html" aria-label="TechStore inicio"><span class="brand-mark">T<span>.</span></span><span>TECH<span class="brand-light">STORE</span></span></a>
+    <nav class="main-nav" aria-label="Navegación principal"><a href="../index.html#categorias">Categorías</a><a href="catalog.html">Catálogo</a><a href="pc-builder.html" aria-current="page">PC Builder</a></nav>
+    <a class="header-action" href="catalog.html">Ver catálogo <span>↗</span></a>
+    <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+  </header>
+  <main class="builder-page section-wrap">
+    <div class="catalog-intro"><p class="eyebrow">CONFIGURE YOUR SYSTEM</p><h1>Armá tu <span>próxima PC.</span></h1><p>Seleccioná los componentes y revisá algunas condiciones básicas de compatibilidad antes de cerrar tu build.</p></div>
+    <div class="builder-layout">
+      <section class="builder-components" aria-label="Componentes de la PC">
+        <div class="builder-section-head"><div><p class="eyebrow">01 — COMPONENT SELECTION</p><h2>Tu configuración</h2></div><button class="clear-filters" id="reset-build" type="button">Reiniciar build</button></div>
+        <div id="builder-fields" class="builder-fields"></div>
+      </section>
+      <aside class="builder-summary">
+        <p class="eyebrow">BUILD OVERVIEW</p><h2>Resumen <span>del equipo.</span></h2>
+        <div class="build-progress"><div><span id="selected-count">0 / 7 componentes</span><strong id="progress-value">0%</strong></div><div class="progress-track"><i id="progress-bar"></i></div></div>
+        <div id="build-list" class="build-list"><p class="build-empty">Todavía no seleccionaste componentes.</p></div>
+        <div class="builder-total-label">PRECIO TOTAL ILUSTRATIVO</div><div class="builder-total" id="build-total">$ 0</div>
+        <div class="compatibility-status" id="compatibility-status" aria-live="polite"><span class="status-dot"></span><span>Seleccioná componentes para revisar la configuración.</span></div>
+        <button class="button button-primary builder-reset" id="reset-build-bottom" type="button">Limpiar configuración ↺</button>
+        <p class="builder-disclaimer">Demo técnica: precios y opciones ilustrativos. Las verificaciones son orientativas y no reemplazan la validación de modelos exactos, BIOS, dimensiones, conectores y requisitos del fabricante.</p>
+      </aside>
+    </div>
+    <section class="builder-notes"><p class="eyebrow">HOW IT WORKS</p><h2>Compatibilidad, <span>sin adivinar.</span></h2><p>El prototipo comprueba socket de CPU, tipo de memoria RAM y una estimación básica de potencia para la fuente. No valida físicamente cada modelo ni garantiza que todas las piezas encajen.</p></section>
+  </main>
+  <footer class="site-footer"><a class="brand" href="../index.html"><span class="brand-mark">T<span>.</span></span><span>TECH<span class="brand-light">STORE</span></span></a><p>Hardware for the next generation.</p><span>© 2026 TechStore — Concept project by MR Web Lab.</span></footer>
+</body>
+</html>
