@@ -243,3 +243,37 @@ body{font-size:16px}
   .product-spec{font-size:10px;min-height:34px}
   .product-price{font-size:16px}
 }
+
+
+/* Catalog UX refinement */
+.active-filters{display:flex;flex-wrap:wrap;gap:8px;margin:-5px 0 18px}
+.active-filters[hidden]{display:none}
+.filter-chip{display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border:1px solid #34465e;background:#172438;color:#dce8f8;font:500 10px var(--font);cursor:pointer}
+.filter-chip span:first-child{color:#8fa4bf}
+.filter-chip b{font-size:14px;color:#8dbbff;line-height:1}
+.filter-chip:hover,.filter-chip:focus-visible{border-color:var(--blue);background:#1b2b42}
+.catalog-toolbar .sort-control{display:flex;align-items:center;gap:9px;color:#9eacc0;font-size:10px}
+.catalog-toolbar .sort-control select{background:#101927;color:#e6edf7;border:1px solid #344256;padding:9px 11px;font:500 10px var(--font)}
+.catalog-filters .filter-field{font-size:11px}
+.catalog-filters .filter-field input:not([type=range]),.catalog-filters .filter-field select{font-size:12px;padding:12px}
+.catalog-page .product-info{display:flex;flex-direction:column;min-height:205px}
+.catalog-page .product-spec{min-height:34px}
+.catalog-page .product-price{margin-top:auto;padding-top:12px}
+.catalog-page .product-card{transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+.catalog-page .product-card:hover{transform:translateY(-4px);border-color:#45617f;box-shadow:0 16px 32px rgba(0,0,0,.22)}
+.catalog-page .empty-catalog .button{margin-top:18px}
+@media(max-width:700px){
+  .catalog-page{padding-top:48px}
+  .catalog-intro{margin-bottom:28px}
+  .catalog-filters{padding:16px;gap:0 12px}
+  .catalog-toolbar{align-items:flex-start;gap:12px;flex-wrap:wrap}
+  .catalog-toolbar .sort-control{margin-left:auto}
+  .catalog-page .product-info{min-height:190px}
+  .catalog-page .product-image{height:145px}
+}
+@media(max-width:420px){
+  .catalog-toolbar .sort-control{width:100%;justify-content:space-between}
+  .catalog-toolbar .sort-control select{flex:1;max-width:70%}
+  .catalog-page .product-image{height:125px}
+  .catalog-page .product-info{min-height:205px}
+}
