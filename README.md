@@ -61,6 +61,12 @@ TechStore/
 
 Product photos are loaded from manufacturer-hosted image assets (MSI, AMD, Kingston, Corsair, HyperX and Logitech). They are remote references rather than files stored in this repository, so availability depends on each manufacturer CDN and its image-use terms. Product data and prices remain illustrative.
 
+## Demo
+
+The static prototype is published with GitHub Pages: [Open TechStore](https://mrubino17.github.io/TechStore/).
+
+The deployment is automated through GitHub Actions whenever changes are pushed to `main`.
+
 ## Project Status
 
 **Homepage, interactive catalog, dynamic product detail pages and PC Builder with extended compatibility checks implemented.**
