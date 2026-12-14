@@ -36,7 +36,7 @@
   function renderFields() {
     fields.innerHTML = slots.map(slot => {
       const options = slot.options.map(option => typeof option === "number" ? byId(option) : option).filter(Boolean);
-      return `<label class="builder-field"><span class="builder-field-top"><strong>${esc(slot.label)}</strong><small>${esc(slot.hint)}</small></span><select data-slot="${esc(slot.key)}"><option value="">Seleccionar ${slot.label.toLowerCase()}</option>${options.map(item=>`<option value="${item.id}" ${String(state[slot.key]||"")===String(item.id)?"selected":""}>${esc(item.name)} — ${money.format(priceOf(item))}</option>`).join("")}</select><span class="builder-field-spec">${state[slot.key] ? (getItem(slot,state[slot.key])?.spec || getItem(slot,state[slot.key])?.socket || "") : "Sin componente seleccionado"}</span></label>`;
+      return `<label class="builder-field"><span class="builder-field-top"><strong>${esc(slot.label)}</strong><small>${esc(slot.hint)}</small></span><select data-slot="${esc(slot.key)}"><option value="">Seleccionar ${esc(slot.label.toLowerCase())}</option>${options.map(item=>`<option value="${esc(item.id)}" ${String(state[slot.key]||"")===String(item.id)?"selected":""}>${esc(item.name)} — ${money.format(priceOf(item))}</option>`).join("")}</select><span class="builder-field-spec">${state[slot.key] ? (getItem(slot,state[slot.key])?.spec || getItem(slot,state[slot.key])?.socket || "") : "Sin componente seleccionado"}</span></label>`;
     }).join("");
     fields.querySelectorAll("select").forEach(select=>select.addEventListener("change",()=>{state[select.dataset.slot]=select.value;renderFields();renderSummary();}));
   }
@@ -66,7 +66,7 @@
     document.querySelector("#build-list").innerHTML=selected.length?selected.map(({slot,item})=>`<div class="build-list-row"><span>${esc(slot.label)}<strong>${esc(item.name)}</strong></span><b>${money.format(priceOf(item))}</b></div>`).join(""):'<p class="build-empty">Todavía no seleccionaste componentes.</p>';
     const result=compatibility(),status=document.querySelector("#compatibility-status");
     status.className="compatibility-status "+(result.issues.length?"has-issues":selected.length===slots.length?"is-ready":"is-neutral");
-    status.innerHTML=result.issues.length?`<span class="status-dot"></span><div><strong>${result.issues.length} observación(es)</strong><ul>${result.issues.map(issue=>`<li>${esc(issue)}</li>`).join("")}</ul></div>`:selected.length===slots.length?`<span class="status-dot"></span><span>Sin conflictos detectados en las comprobaciones básicas.</span>`:`<span class="status-dot"></span><span>Consumo estimado del sistema: ${result.estimated} W. Completá la selección para revisar.</span>`;
+    status.innerHTML=result.issues.length?`<span class="status-dot"></span><div><strong>${esc(result.issues.length)} observación(es)</strong><ul>${result.issues.map(issue=>`<li>${esc(issue)}</li>`).join("")}</ul></div>`:selected.length===slots.length?`<span class="status-dot"></span><span>Sin conflictos detectados en las comprobaciones básicas.</span>`:`<span class="status-dot"></span><span>Consumo estimado del sistema: ${esc(result.estimated)} W. Completá la selección para revisar.</span>`;
   }
 
   function reset(){Object.keys(state).forEach(key=>delete state[key]);renderFields();renderSummary();}
