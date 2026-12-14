@@ -1,6 +1,7 @@
 (() => {
   const grid = document.querySelector("#catalog-grid");
   const products = window.TECHSTORE_PRODUCTS || [];
+  const { escapeHtml: esc, safeUrl } = window.TechStoreSafe;
   if (!grid) return;
   const $ = id => document.getElementById(id);
   const controls = ["search-products","filter-category","filter-brand","filter-socket","filter-memory","filter-price","catalog-sort"];
@@ -29,7 +30,7 @@
     const active = controls.filter(id=>id!=="catalog-sort" && currentValue(id));
     const host=$("active-filters");
     host.hidden=!active.length;
-    host.innerHTML=active.map(id=>`<button type="button" class="filter-chip" data-clear="${id}"><span>${labels[id]||"Precio"}:</span> ${currentValue(id)} <b aria-hidden="true">×</b><span class="sr-only">Quitar filtro</span></button>`).join("");
+    host.innerHTML=active.map(id=>`<button type="button" class="filter-chip" data-clear="${esc(id)}"><span>${esc(labels[id]||"Precio")}:</span> ${esc(currentValue(id))} <b aria-hidden="true">×</b><span class="sr-only">Quitar filtro</span></button>`).join("");
     host.querySelectorAll("[data-clear]").forEach(button=>button.addEventListener("click",()=>{
       const id=button.dataset.clear;
       if(id==="filter-price") $(id).value=1000000; else $(id).value="";
@@ -53,9 +54,9 @@
     $("result-count").textContent=visible.length===1?"1 producto encontrado":visible.length+" productos encontrados";
     $("price-output").textContent=maxPrice>=1000000?"Sin límite":money.format(maxPrice);
     grid.innerHTML=visible.map(p=>`
-      <article class="product-card"><a class="catalog-card-link" href="product.html?id=${p.id}">
-        <div class="product-image ${p.image?"has-product-image":""}"><span class="product-badge">${p.badge}</span>${p.image?`<img class="product-photo" src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.remove()">`:`<span class="product-art">${p.art}</span>`}</div>
-        <div class="product-info"><span class="product-category">${p.category.toUpperCase()} · ${p.brand.toUpperCase()}</span><h3>${p.name}</h3><p class="product-spec">${p.spec}<br>${p.socket?"Plataforma: "+p.socket:""}</p><div class="product-price">${money.format(p.price)}</div><span class="product-link">Ver producto <span>↗</span></span></div>
+      <article class="product-card"><a class="catalog-card-link" href="product.html?id=${encodeURIComponent(String(p.id))}">
+        <div class="product-image ${p.image?"has-product-image":""}"><span class="product-badge">${esc(p.badge)}</span>${safeUrl(p.image)?`<img class="product-photo" src="${esc(safeUrl(p.image))}" alt="${esc(p.name)}" loading="lazy" onerror="this.remove()">`:`<span class="product-art">${esc(p.art)}</span>`}</div>
+        <div class="product-info"><span class="product-category">${esc(p.category.toUpperCase())} · ${esc(p.brand.toUpperCase())}</span><h3>${esc(p.name)}</h3><p class="product-spec">${esc(p.spec)}<br>${p.socket?"Plataforma: "+p.socket:""}</p><div class="product-price">${money.format(p.price)}</div><span class="product-link">Ver producto <span>↗</span></span></div>
       </a></article>`).join("");
     if(!visible.length)grid.innerHTML='<div class="empty-catalog"><strong>No encontramos productos.</strong><p>Probá cambiar o limpiar los filtros para ampliar la búsqueda.</p><button class="button button-primary" id="empty-clear" type="button">Limpiar filtros</button></div>';
     $("empty-clear")?.addEventListener("click",clearFilters);
