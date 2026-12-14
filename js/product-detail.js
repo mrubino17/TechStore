@@ -4,13 +4,8 @@
   const product = products.find(item => item.id === Number(params.get("id")));
   const root = document.querySelector("#product-detail");
   const money = new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 0 });
-  const safeUrl = window.TechStoreSafe.safeUrl;
-  const safeUrl = window.TechStoreSafe.safeUrl;
+  const { escapeHtml, safeUrl } = window.TechStoreSafe;
   if (!root) return;
-
-  const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-  }[char]));
 
   if (!product) {
     root.innerHTML = '<div class="empty-catalog"><strong>No encontramos ese producto.</strong><p>Volvé al catálogo para seguir explorando.</p><a class="button button-primary" href="catalog.html">Ir al catálogo ↗</a></div>';
