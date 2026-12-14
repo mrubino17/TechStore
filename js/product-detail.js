@@ -5,6 +5,7 @@
   const root = document.querySelector("#product-detail");
   const money = new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 0 });
   const safeUrl = window.TechStoreSafe.safeUrl;
+  const safeUrl = window.TechStoreSafe.safeUrl;
   if (!root) return;
 
   const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, char => ({
@@ -30,14 +31,14 @@
     </div>
   `).join("");
 
-  const imageMarkup = product.image
+  const imageMarkup = safeUrl(product.image)
     ? `<img class="detail-photo" src="${escapeHtml(safeUrl(product.image))}" alt="${escapeHtml(product.name)}" onerror="this.remove();this.parentElement.classList.remove('has-product-image');">`
     : `<span class="detail-art">${escapeHtml(product.art)}</span>`;
 
   root.innerHTML = `
     <section class="detail-main">
       <div class="detail-gallery">
-        <div class="detail-image ${product.image ? "has-product-image" : ""}" data-view="VISTA">
+        <div class="detail-image ${safeUrl(product.image) ? "has-product-image" : ""}" data-view="VISTA">
           <span class="product-badge">${escapeHtml(product.badge)}</span>
           <div class="detail-view-panel" id="gallery-view-panel" role="tabpanel" aria-labelledby="gallery-tab-product" tabindex="0">${imageMarkup}</div>
           <div class="detail-image-overlay"><span>TECHSTORE / PRODUCT FILE</span><strong>01 <i>/</i> 03</strong></div>
@@ -100,9 +101,9 @@
   document.querySelector("#related-products").innerHTML = recommendations.map(item => `
     <article class="product-card">
       <a href="product.html?id=${item.id}" class="related-card-link">
-        <div class="product-image ${item.image ? "has-product-image" : ""}">
+        <div class="product-image ${safeUrl(item.image) ? "has-product-image" : ""}">
           <span class="product-badge">${escapeHtml(item.badge)}</span>
-          ${item.image ? `<img class="product-photo" src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" loading="lazy" onerror="this.remove();this.parentElement.classList.remove('has-product-image');">` : `<span class="product-art">${escapeHtml(item.art)}</span>`}
+          ${safeUrl(item.image) ? `<img class="product-photo" src="${escapeHtml(safeUrl(item.image))}" alt="${escapeHtml(item.name)}" loading="lazy" onerror="this.remove();this.parentElement.classList.remove('has-product-image');">` : `<span class="product-art">${escapeHtml(item.art)}</span>`}
         </div>
         <div class="product-info">
           <span class="product-category">${escapeHtml(item.category.toUpperCase())}</span>
