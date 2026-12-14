@@ -36,7 +36,7 @@
   function renderFields() {
     fields.innerHTML = slots.map(slot => {
       const options = slot.options.map(option => typeof option === "number" ? byId(option) : option).filter(Boolean);
-      return `<label class="builder-field"><span class="builder-field-top"><strong>${esc(slot.label)}</strong><small>${esc(slot.hint)}</small></span><select data-slot="${esc(slot.key)}"><option value="">Seleccionar ${esc(slot.label.toLowerCase())}</option>${options.map(item=>`<option value="${esc(item.id)}" ${String(state[slot.key]||"")===String(item.id)?"selected":""}>${esc(item.name)} — ${money.format(priceOf(item))}</option>`).join("")}</select><span class="builder-field-spec">${state[slot.key] ? (getItem(slot,state[slot.key])?.spec || getItem(slot,state[slot.key])?.socket || "") : "Sin componente seleccionado"}</span></label>`;
+      return `<label class="builder-field"><span class="builder-field-top"><strong>${esc(slot.label)}</strong><small>${esc(slot.hint)}</small></span><select data-slot="${esc(slot.key)}"><option value="">Seleccionar ${esc(slot.label.toLowerCase())}</option>${options.map(item=>`<option value="${esc(item.id)}" ${String(state[slot.key]||"")===String(item.id)?"selected":""}>${esc(item.name)} — ${money.format(priceOf(item))}</option>`).join("")}</select><span class="builder-field-spec">${state[slot.key] ? esc(getItem(slot,state[slot.key])?.spec || getItem(slot,state[slot.key])?.socket || "") : "Sin componente seleccionado"}</span></label>`;
     }).join("");
     fields.querySelectorAll("select").forEach(select=>select.addEventListener("change",()=>{state[select.dataset.slot]=select.value;renderFields();renderSummary();}));
   }
