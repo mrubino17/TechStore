@@ -4,11 +4,8 @@
   const product = products.find(item => item.id === Number(params.get("id")));
   const root = document.querySelector("#product-detail");
   const money = new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 0 });
+  const { escapeHtml, safeUrl } = window.TechStoreSafe;
   if (!root) return;
-
-  const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-  }[char]));
 
   if (!product) {
     root.innerHTML = '<div class="empty-catalog"><strong>No encontramos ese producto.</strong><p>Volvé al catálogo para seguir explorando.</p><a class="button button-primary" href="catalog.html">Ir al catálogo ↗</a></div>';
@@ -29,22 +26,22 @@
     </div>
   `).join("");
 
-  const imageMarkup = product.image
-    ? `<img class="detail-photo" src="${escapeHtml(product.image)}" alt="${escapeHtml(product.name)}" onerror="this.remove();this.parentElement.classList.remove('has-product-image');">`
+  const imageMarkup = safeUrl(product.image)
+    ? `<img class="detail-photo" src="${escapeHtml(safeUrl(product.image))}" alt="${escapeHtml(product.name)}" onerror="this.remove();this.parentElement.classList.remove('has-product-image');">`
     : `<span class="detail-art">${escapeHtml(product.art)}</span>`;
 
   root.innerHTML = `
     <section class="detail-main">
       <div class="detail-gallery">
-        <div class="detail-image ${product.image ? "has-product-image" : ""}" data-view="VISTA">
+        <div class="detail-image ${safeUrl(product.image) ? "has-product-image" : ""}" data-view="VISTA">
           <span class="product-badge">${escapeHtml(product.badge)}</span>
-          ${imageMarkup}
+          <div class="detail-view-panel" id="gallery-view-panel" role="tabpanel" aria-labelledby="gallery-tab-product" tabindex="0">${imageMarkup}</div>
           <div class="detail-image-overlay"><span>TECHSTORE / PRODUCT FILE</span><strong>01 <i>/</i> 03</strong></div>
         </div>
-        <div class="gallery-thumbs" role="group" aria-label="Vistas de la ficha">
-          <button class="gallery-thumb active" type="button" data-view="VISTA" aria-pressed="true">01 · PRODUCTO</button>
-          <button class="gallery-thumb" type="button" data-view="SPECS" aria-pressed="false">02 · SPECS</button>
-          <button class="gallery-thumb" type="button" data-view="BUILD" aria-pressed="false">03 · BUILD</button>
+        <div class="gallery-thumbs" role="tablist" aria-label="Vistas de la ficha">
+          <button class="gallery-thumb active" type="button" role="tab" id="gallery-tab-product" aria-controls="gallery-view-panel" aria-selected="true" tabindex="0" data-view="VISTA">01 · PRODUCTO</button>
+          <button class="gallery-thumb" type="button" role="tab" id="gallery-tab-specs" aria-controls="gallery-view-panel" aria-selected="false" tabindex="-1" data-view="SPECS">02 · SPECS</button>
+          <button class="gallery-thumb" type="button" role="tab" id="gallery-tab-build" aria-controls="gallery-view-panel" aria-selected="false" tabindex="-1" data-view="BUILD">03 · BUILD</button>
         </div>
         <p class="gallery-caption">Imagen ilustrativa del producto · Consultá siempre el modelo exacto del fabricante.</p>
       </div>
@@ -99,9 +96,9 @@
   document.querySelector("#related-products").innerHTML = recommendations.map(item => `
     <article class="product-card">
       <a href="product.html?id=${item.id}" class="related-card-link">
-        <div class="product-image ${item.image ? "has-product-image" : ""}">
+        <div class="product-image ${safeUrl(item.image) ? "has-product-image" : ""}">
           <span class="product-badge">${escapeHtml(item.badge)}</span>
-          ${item.image ? `<img class="product-photo" src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" loading="lazy" onerror="this.remove();this.parentElement.classList.remove('has-product-image');">` : `<span class="product-art">${escapeHtml(item.art)}</span>`}
+          ${safeUrl(item.image) ? `<img class="product-photo" src="${escapeHtml(safeUrl(item.image))}" alt="${escapeHtml(item.name)}" loading="lazy" onerror="this.remove();this.parentElement.classList.remove('has-product-image');">` : `<span class="product-art">${escapeHtml(item.art)}</span>`}
         </div>
         <div class="product-info">
           <span class="product-category">${escapeHtml(item.category.toUpperCase())}</span>
@@ -113,27 +110,91 @@
       </a>
     </article>`).join("");
 
-  document.querySelectorAll(".gallery-thumb").forEach(button => button.addEventListener("click", () => {
-    const view = button.dataset.view;
-    document.querySelectorAll(".gallery-thumb").forEach(item => {
-      const active = item === button;
-      item.classList.toggle("active", active);
-      item.setAttribute("aria-pressed", String(active));
-    });
-    const panel = document.querySelector(".detail-image");
-    panel.classList.toggle("photo-hidden", view !== "VISTA");
-    panel.dataset.view = view;
-    panel.querySelector(".detail-image-overlay span").textContent =
-      view === "SPECS" ? "TECHNICAL SPECIFICATIONS" :
-      view === "BUILD" ? "COMPATIBILITY OVERVIEW" : "TECHSTORE / PRODUCT FILE";
-    panel.querySelector(".detail-image-overlay strong").innerHTML =
-      view === "VISTA" ? "01 <i>/</i> 03" : view === "SPECS" ? "02 <i>/</i> 03" : "03 <i>/</i> 03";
-    if (view !== "VISTA") {
-      panel.querySelector(".detail-image-overlay").classList.add("is-centered");
-    } else {
-      panel.querySelector(".detail-image-overlay").classList.remove("is-centered");
+  const tabs = [...document.querySelectorAll(".gallery-thumb")];
+  const panel = document.querySelector("#gallery-view-panel");
+  const views = {
+    VISTA() {
+      panel.setAttribute("aria-labelledby", "gallery-tab-product");
+      panel.replaceChildren();
+      if (safeUrl(product.image)) {
+        const image = document.createElement("img");
+        image.className = "detail-photo";
+        image.src = safeUrl(product.image);
+        image.alt = String(product.name || "");
+        image.addEventListener("error", () => {
+          image.remove();
+          const art = document.createElement("span");
+          art.className = "detail-art";
+          art.textContent = String(product.art || "");
+          panel.append(art);
+        }, { once: true });
+        panel.append(image);
+      } else {
+        const art = document.createElement("span");
+        art.className = "detail-art";
+        art.textContent = String(product.art || "");
+        panel.append(art);
+      }
+    },
+    SPECS() {
+      panel.setAttribute("aria-labelledby", "gallery-tab-specs");
+      const heading = document.createElement("h3");
+      heading.textContent = "Especificaciones técnicas";
+      const list = document.createElement("dl");
+      list.className = "gallery-spec-list";
+      (product.specs || []).forEach(([label, value]) => {
+        const row = document.createElement("div");
+        row.className = "gallery-spec-row";
+        const dt = document.createElement("dt");
+        dt.textContent = label;
+        const dd = document.createElement("dd");
+        dd.textContent = value;
+        row.append(dt, dd);
+        list.append(row);
+      });
+      panel.replaceChildren(heading, list);
+    },
+    BUILD() {
+      panel.setAttribute("aria-labelledby", "gallery-tab-build");
+      const heading = document.createElement("h3");
+      heading.textContent = "Compatibilidad y verificaciones";
+      const description = document.createElement("p");
+      description.textContent = product.compatibility || "No hay información de compatibilidad disponible.";
+      const note = document.createElement("p");
+      note.className = "gallery-build-note";
+      note.textContent = "Verificá el modelo exacto, dimensiones, conexiones, alimentación y documentación oficial. Esta orientación no garantiza compatibilidad.";
+      panel.replaceChildren(heading, description, note);
     }
-  }));
+  };
+  function activate(tab, focus = false) {
+    tabs.forEach(item => {
+      const active = item === tab;
+      item.classList.toggle("active", active);
+      item.setAttribute("aria-selected", String(active));
+      item.tabIndex = active ? 0 : -1;
+    });
+    views[tab.dataset.view]?.();
+    const overlay = document.querySelector(".detail-image-overlay");
+    const view = tab.dataset.view;
+    overlay.querySelector("span").textContent = view === "SPECS" ? "TECHNICAL SPECIFICATIONS" : view === "BUILD" ? "COMPATIBILITY OVERVIEW" : "TECHSTORE / PRODUCT FILE";
+    overlay.querySelector("strong").textContent = (view === "VISTA" ? "01" : view === "SPECS" ? "02" : "03") + " / 03";
+    overlay.classList.remove("is-centered");
+    if (focus) tab.focus();
+  }
+  tabs.forEach((tab, index) => {
+    tab.addEventListener("click", () => activate(tab));
+    tab.addEventListener("keydown", event => {
+      let next = index;
+      if (event.key === "ArrowRight") next = (index + 1) % tabs.length;
+      else if (event.key === "ArrowLeft") next = (index - 1 + tabs.length) % tabs.length;
+      else if (event.key === "Home") next = 0;
+      else if (event.key === "End") next = tabs.length - 1;
+      else return;
+      event.preventDefault();
+      activate(tabs[next], true);
+    });
+  });
+  activate(tabs[0]);
 
   const menuButton = document.querySelector(".menu-toggle");
   const nav = document.querySelector(".main-nav");
