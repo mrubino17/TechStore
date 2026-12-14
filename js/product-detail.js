@@ -178,7 +178,7 @@
     const view = tab.dataset.view;
     overlay.querySelector("span").textContent = view === "SPECS" ? "TECHNICAL SPECIFICATIONS" : view === "BUILD" ? "COMPATIBILITY OVERVIEW" : "TECHSTORE / PRODUCT FILE";
     overlay.querySelector("strong").textContent = (view === "VISTA" ? "01" : view === "SPECS" ? "02" : "03") + " / 03";
-    overlay.classList.toggle("is-centered", view !== "VISTA");
+    overlay.classList.remove("is-centered");
     if (focus) tab.focus();
   }
   tabs.forEach((tab, index) => {
